@@ -156,11 +156,12 @@ const CONFIG = {
   githubUser: 'YOUR_GITHUB_USERNAME',  // your GitHub username
   repo: 'scarlett-sketch-kit',         // repository name
   branch: 'main'
+  postId: 'https://x.com/holy_simplicity/status/2130023963946283324'
 };
 /* The post id comes from the link itself: .../?post=1234567890  (copy the number from your post URL) */
 
 const q = new URLSearchParams(location.search);
-const post = (q.get('post') || '').replace(/\D/g, '');
+const post = (q.get('post') || ((CONFIG.postId.match(/status\/(\d+)/) || [])[1] || CONFIG.postId)).replace(/\D/g, '');
 const $ = id => document.getElementById(id);
 const done = { s1: false, s2: false };
 const KEY = 'ssk-unlocked';
