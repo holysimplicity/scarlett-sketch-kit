@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scarlett Sketch Kit: animated shorts made in code. Free.</title>
+<meta name="description" content="The exact pipeline behind the flooding-room short: Gemini poses, ElevenLabs voice and one Python script that draws every frame. Free.">
+<meta property="og:title" content="Scarlett Sketch Kit: animated shorts made in code">
+<meta property="og:description" content="Gemini poses, ElevenLabs voice and one Python script that draws every frame. Free.">
+<meta property="og:image" content="https://YOUR_GITHUB_USERNAME.github.io/scarlett-sketch-kit/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0d10; --panel: #14171c; --line: #262a31; --text: #e9e7e2; --muted: #9a9ca3;
+    --gold: #ffc83a; --cyan: #3cc8ff; --done: #4ade80;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: radial-gradient(1200px 700px at 70% -10%, #1b2230 0%, var(--bg) 60%) fixed, var(--bg);
+    color: var(--text); font: 16px/1.55 Inter, system-ui, sans-serif; min-height: 100vh;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 22px 60px; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 44px; }
+  .brand { font: 700 18px/1 Oswald, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .handle { font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--line); padding: 7px 12px; border-radius: 8px; }
+  .handle:hover { color: var(--text); border-color: #3a3f48; }
+
+  .hero { display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; }
+  .tag { display: inline-flex; gap: 10px; align-items: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  .tag b { background: var(--gold); color: #111; padding: 3px 8px; border-radius: 4px; letter-spacing: .08em; }
+  h1 { font: 700 clamp(40px, 6.4vw, 72px)/1.02 Oswald, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+  h1 em { font-style: normal; color: var(--gold); }
+  .lead { margin-top: 20px; font-size: 18px; color: #c9c8c4; max-width: 560px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .facts span { font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+
+  .phone { position: relative; justify-self: center; width: min(300px, 80vw); aspect-ratio: 9/16; border-radius: 26px; overflow: hidden;
+           border: 1px solid #2c3038; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 8px #101318; }
+  .phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .steps { margin-top: 64px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 8px 0; }
+  .step { display: grid; grid-template-columns: 44px 1fr auto; gap: 18px; align-items: center; padding: 22px 26px; border-top: 1px solid var(--line); }
+  .step:first-child { border-top: 0; }
+  .num { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font: 700 18px Oswald, sans-serif;
+         border: 2px solid var(--cyan); color: var(--cyan); transition: .2s; }
+  .step.done .num { border-color: var(--done); color: #0b0d10; background: var(--done); }
+  .step h3 { font: 600 17px/1.3 Inter, sans-serif; }
+  .step p { font-size: 14px; color: var(--muted); margin-top: 3px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 10px;
+         font: 600 15px Inter, sans-serif; text-decoration: none; border: 1px solid #3a3f48; background: #1c2027; color: var(--text); cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: #232832; }
+  .btn.primary { background: var(--gold); color: #111; border-color: var(--gold); }
+  .btn.primary:hover { filter: brightness(1.06); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; filter: none; }
+  .form { display: flex; gap: 10px; }
+  .field { display: flex; align-items: center; height: 46px; border: 1px solid #3a3f48; border-radius: 10px; background: #0f1216; padding: 0 12px; min-width: 210px; }
+  .field span { color: var(--muted); }
+  .field input { background: none; border: 0; outline: 0; color: var(--text); font: 500 15px Inter, sans-serif; width: 100%; padding-left: 2px; }
+  .field:focus-within { border-color: var(--cyan); }
+
+  .unlocked { display: none; margin-top: 18px; padding: 26px; border-radius: 18px; border: 1px solid #3b4a2c; background: linear-gradient(180deg, #172014, #121610); }
+  .unlocked.show { display: block; }
+  .unlocked h3 { font: 700 26px Oswald, sans-serif; text-transform: uppercase; color: var(--done); }
+  .unlocked p { color: #c9c8c4; margin: 6px 0 16px; }
+  .unlocked .row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .inside { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: rgba(20,23,28,.6); }
+  .card code { font: 600 14px ui-monospace, Consolas, monospace; color: var(--cyan); }
+  .card p { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  h2 { font: 700 26px Oswald, sans-serif; text-transform: uppercase; margin-top: 56px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; gap: 34px; }
+    .phone { width: min(260px, 70vw); }
+    .step { grid-template-columns: 38px 1fr; padding: 20px 18px; }
+    .step .act { grid-column: 1 / -1; }
+    .step .act .btn, .form { width: 100%; }
+    .form { flex-direction: column; }
+    .field { min-width: 0; }
+    .inside { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Scarlett</div>
+    <a class="handle" id="hdr-handle" href="https://x.com/holy_simplicity" target="_blank" rel="noopener">@holy_simplicity</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="tag"><b>FREE</b> Claude workflow</div>
+      <h1>Animated shorts,<br><em>every frame</em> in code</h1>
+      <p class="lead">The exact pipeline behind my flooding-room short. Gemini draws the poses, ElevenLabs does the voice, and one Python script draws the room, the rising water, the camera moves and word-by-word subtitles. Claude adapts it to your own story.</p>
+      <div class="facts"><span>No animator</span><span>No After Effects</span><span>No video model</span><span>$0 on free plans</span></div>
+    </div>
+    <div class="phone"><img src="assets/cover.webp" alt="Frame from the example short: a girl in a flooding concrete room under a $10,000,000 sign"></div>
+  </section>
+
+  <section class="steps" aria-label="Get the kit in three steps">
+    <div class="step" id="s1">
+      <div class="num">1</div>
+      <div><h3>Reply under the post</h3><p>Tell me what you would animate with this kit.</p></div>
+      <div class="act"><a class="btn" id="reply" target="_blank" rel="noopener">Reply on X &#8599;</a></div>
+    </div>
+    <div class="step" id="s2">
+      <div class="num">2</div>
+      <div><h3>Follow <span class="h-name">@holy_simplicity</span></h3><p>If you want part 2 and the next kits.</p></div>
+      <div class="act"><a class="btn" id="follow" target="_blank" rel="noopener">Follow on X &#8599;</a></div>
+    </div>
+    <div class="step" id="s3">
+      <div class="num">3</div>
+      <div><h3>Get the kit</h3><p>Your X handle or profile link, so I know who to thank in the replies.</p></div>
+      <div class="act">
+        <form class="form" id="form">
+          <label class="field"><input id="who" autocomplete="off" spellcheck="false" placeholder="@handle or x.com/handle" maxlength="200"></label>
+          <button class="btn primary" id="unlock" type="submit" disabled>Get the kit</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="unlocked" id="got">
+    <h3>It's yours</h3>
+    <p>Start with README.md: install, poses, voice, render. Check frames with --qa first: the full 87-second example renders in about 30 minutes on a laptop.</p>
+    <div class="row">
+      <a class="btn primary" id="zip">Download .zip</a>
+      <a class="btn" id="repo" target="_blank" rel="noopener">Open on GitHub &#8599;</a>
+    </div>
+  </section>
+
+  <h2>What's inside</h2>
+  <div class="inside">
+    <div class="card"><code>render.py</code><p>The whole scene in about 700 lines: room, water, bubbles, camera, overlays, subtitles, sound effects.</p></div>
+    <div class="card"><code>voice.py</code><p>ElevenLabs voice, one mp3 per line, so you can redo a single line.</p></div>
+    <div class="card"><code>prep.py</code><p>Cuts poses out of a magenta background and times every spoken word with Whisper.</p></div>
+    <div class="card"><code>script.json</code><p>The story: voice lines, subtitles, pauses. Change it and get a new video.</p></div>
+    <div class="card"><code>prompts/</code><p>The Gemini prompts for the character and 7 poses, plus the Claude prompt for your own story.</p></div>
+    <div class="card"><code>README.md</code><p>Step by step from install to final mp4. Windows, Mac and Linux.</p></div>
+  </div>
+
+  <footer><span>Free to use. Made with Claude by <a href="https://x.com/holy_simplicity" class="h-link" target="_blank" rel="noopener">@holy_simplicity</a></span><span>Voice in the example: ElevenLabs</span></footer>
+</div>
+
+<script>
+/* ===== CONFIG: change these before uploading ===== */
+const CONFIG = {
+  xHandle: 'holy_simplicity',          // your X account, without @
+  githubUser: 'YOUR_GITHUB_USERNAME',  // your GitHub username
+  repo: 'scarlett-sketch-kit',         // repository name
+  branch: 'main'
+};
+/* The post id comes from the link itself: .../?post=1234567890  (copy the number from your post URL) */
+
+const q = new URLSearchParams(location.search);
+const post = (q.get('post') || '').replace(/\D/g, '');
+const $ = id => document.getElementById(id);
+const done = { s1: false, s2: false };
+const KEY = 'ssk-unlocked';
+
+$('reply').href = post ? `https://x.com/intent/tweet?in_reply_to=${post}` : `https://x.com/${CONFIG.xHandle}`;
+if (!post) $('reply').textContent = 'Open my posts ↗';
+$('follow').href = `https://x.com/intent/follow?screen_name=${CONFIG.xHandle}`;
+document.querySelectorAll('.h-name').forEach(e => e.textContent = '@' + CONFIG.xHandle);
+document.querySelectorAll('.h-link, #hdr-handle').forEach(e => { e.href = `https://x.com/${CONFIG.xHandle}`; e.textContent = '@' + CONFIG.xHandle; });
+const repoUrl = `https://github.com/${CONFIG.githubUser}/${CONFIG.repo}`;
+$('repo').href = repoUrl;
+$('zip').href = `${repoUrl}/archive/refs/heads/${CONFIG.branch}.zip`;
+
+// accepts: handle, @handle, x.com/handle, https://www.x.com/handle/status/123?s=20, twitter.com/handle, mobile.twitter.com/handle
+function parseHandle(v) {
+  v = v.trim();
+  const m = v.match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/@?([A-Za-z0-9_]{1,15})(?=$|[\/?#])/i);
+  const h = m ? m[1] : v.replace(/^@/, '');
+  if (!/^[A-Za-z0-9_]{1,15}$/.test(h)) return '';
+  if (m && /^(home|explore|search|i|intent|settings|messages|notifications|compose|share|hashtag)$/i.test(h)) return '';
+  return h;
+}
+function refresh() {
+  $('s1').classList.toggle('done', done.s1);
+  $('s2').classList.toggle('done', done.s2);
+  $('unlock').disabled = !(done.s1 && done.s2 && parseHandle($('who').value));
+}
+$('reply').addEventListener('click', () => { done.s1 = true; setTimeout(refresh, 300); });
+$('follow').addEventListener('click', () => { done.s2 = true; setTimeout(refresh, 300); });
+$('who').addEventListener('input', refresh);
+$('form').addEventListener('submit', e => {
+  e.preventDefault(); if ($('unlock').disabled) return;
+  $('s3').classList.add('done'); $('got').classList.add('show');
+  try { localStorage.setItem(KEY, '1'); } catch (_) {}
+  $('got').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+try { if (localStorage.getItem(KEY) === '1') { done.s1 = done.s2 = true; $('s3').classList.add('done'); $('got').classList.add('show'); } } catch (_) {}
+refresh();
+</script>
+</body>
+</html>

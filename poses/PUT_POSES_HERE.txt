@@ -1,0 +1,2 @@
+Put your Gemini pose images here (magenta #FF00FF background)
+and list them in script.json under "poses".

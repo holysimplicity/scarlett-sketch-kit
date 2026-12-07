@@ -1,0 +1,136 @@
+{
+ "_help": "Edit this file to make your own sketch. tts = what the voice says, sub = what the subtitles show, gap = pause after the line in seconds.",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "model_id": "eleven_v3",
+ "poses": {
+  "A": "P0-1.png",
+  "B": "P0-2.png",
+  "C": "P0-3.png",
+  "D": "P0-4.png",
+  "E": "P0-5.png",
+  "F": "P0-6.png",
+  "G": "P0-7.png"
+ },
+ "lines": [
+  {
+   "scene": "intro",
+   "tts": "Ten million dollars.",
+   "sub": "$10,000,000.",
+   "gap": 0.15
+  },
+  {
+   "scene": "intro",
+   "tts": "If you survive thirty days in a room that floods with water every night.",
+   "sub": "If you survive 30 days in a room that floods with water every night.",
+   "gap": 0.22
+  },
+  {
+   "scene": "size",
+   "tts": "The room is three by three. The ceiling is three meters.",
+   "sub": "The room is 3 by 3. The ceiling is 3 meters.",
+   "gap": 0.22
+  },
+  {
+   "scene": "grate",
+   "tts": "Every midnight, water rises through a grate in the floor. Exactly ten centimeters.",
+   "sub": "Every midnight, water rises through a grate in the floor. Exactly 10 centimeters.",
+   "gap": 0.22
+  },
+  {
+   "scene": "night1",
+   "tts": "Thirty nights, and you run out of air.",
+   "sub": "30 nights, and you run out of air.",
+   "gap": 0.22
+  },
+  {
+   "scene": "nodoor",
+   "tts": "No doors. No windows. Concrete walls.",
+   "sub": "No doors. No windows. Concrete walls.",
+   "gap": 0.45
+  },
+  {
+   "scene": "rules",
+   "tts": "Three rules.",
+   "sub": "3 rules.",
+   "gap": 0.15
+  },
+  {
+   "scene": "rule1",
+   "tts": "One. You get three things. An empty plastic bottle, a coil of wire, and a lighter.",
+   "sub": "One: you get three things. An empty plastic bottle, a coil of wire, and a lighter.",
+   "gap": 0.3
+  },
+  {
+   "scene": "rule2",
+   "tts": "Two. You can't break the walls or the grate.",
+   "sub": "Two: you can't break the walls or the grate.",
+   "gap": 0.22
+  },
+  {
+   "scene": "rule3",
+   "tts": "Three. If the water reaches the ceiling... you lose.",
+   "sub": "Three: if the water reaches the ceiling, you lose.",
+   "gap": 0.55
+  },
+  {
+   "scene": "plug",
+   "tts": "First idea: plug the grate with the bottle. The pressure knocks it out in a second.",
+   "sub": "First idea: plug the grate with the bottle. The pressure knocks it out in a second.",
+   "gap": 0.45
+  },
+  {
+   "scene": "night7",
+   "tts": "Night seven. The water is up to your waist. And you notice something strange.",
+   "sub": "Night 7. The water is up to your waist. And you notice something strange.",
+   "gap": 0.22
+  },
+  {
+   "scene": "float",
+   "tts": "One. Right under the ceiling, in the corner, there's a plastic float on a metal arm. Like in a toilet tank.",
+   "sub": "One: right under the ceiling, in the corner, there's a plastic float on a metal arm. Like in a toilet tank.",
+   "gap": 0.22
+  },
+  {
+   "scene": "click",
+   "tts": "Two. Exactly at midnight, when the water starts, something clicks behind the wall. Like a valve opening.",
+   "sub": "Two: exactly at midnight, when the water starts, something clicks behind the wall. Like a valve opening.",
+   "gap": 0.3
+  },
+  {
+   "scene": "scratch",
+   "tts": "Three. Right by the ceiling, someone scratched:",
+   "sub": "Three: right by the ceiling, someone scratched:",
+   "gap": 0.22
+  },
+  {
+   "scene": "note",
+   "tts": "It has to float up. But the water never gets to it in time.",
+   "sub": "It has to float up. But the water never gets to it in time.",
+   "gap": 0.35
+  },
+  {
+   "scene": "recap",
+   "tts": "Thirty nights. Three items. And one float under the ceiling.",
+   "sub": "30 nights. 3 items. And one float under the ceiling.",
+   "gap": 0.22
+  },
+  {
+   "scene": "most",
+   "tts": "Most people hold the grate down with their hands... and drown.",
+   "sub": "Most people hold the grate down with their hands and drown.",
+   "gap": 0.55
+  },
+  {
+   "scene": "items",
+   "tts": "The bottle, the wire, or the lighter.",
+   "sub": "The bottle, the wire, or the lighter.",
+   "gap": 0.1
+  },
+  {
+   "scene": "q",
+   "tts": "What saves you? Answer in part two.",
+   "sub": "What saves you? Answer in part 2.",
+   "gap": 0.22
+  }
+ ]
+}
